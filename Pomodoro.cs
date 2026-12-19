@@ -47,8 +47,8 @@ class TimerWindow : Form {
         Controls.Add(focusTab); Controls.Add(breakTab);
 
         ring = new TimerRing { Location = new Point(125, 190), Size = new Size(250, 250), Accent = blue, Percent = 1f };
-        clock = new Label { Text = "25:00", Font = new Font("Segoe UI", 48F, FontStyle.Bold), ForeColor = blue, TextAlign = ContentAlignment.MiddleCenter, Location = new Point(135, 264), Size = new Size(230, 70), BackColor = Color.Transparent };
-        modeCaption = new Label { Text = "집중 시간", Font = new Font("Segoe UI", 10F, FontStyle.Bold), ForeColor = muted, TextAlign = ContentAlignment.MiddleCenter, Location = new Point(160, 329), Size = new Size(180, 28), BackColor = Color.Transparent };
+        clock = new Label { Text = "25:00", Font = new Font("Segoe UI", 48F, FontStyle.Bold), ForeColor = blue, TextAlign = ContentAlignment.MiddleCenter, Location = new Point(10, 74), Size = new Size(230, 70), BackColor = Color.Transparent };
+        modeCaption = new Label { Text = "집중 시간", Font = new Font("Segoe UI", 10F, FontStyle.Bold), ForeColor = muted, TextAlign = ContentAlignment.MiddleCenter, Location = new Point(35, 139), Size = new Size(180, 28), BackColor = Color.Transparent };
         Controls.Add(ring); ring.Controls.Add(clock); ring.Controls.Add(modeCaption);
 
         start = new Button { Text = "시작", Location = new Point(113, 456), Size = new Size(165, 50), Font = new Font("Segoe UI", 12F, FontStyle.Bold), BackColor = blue, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
@@ -113,4 +113,5 @@ class TimerRing : Panel {
         using (Pen progress = new Pen(Accent, 12) { StartCap = LineCap.Round, EndCap = LineCap.Round }) e.Graphics.DrawArc(progress, bounds, -90, -360 * Percent);
     }
 }
+
 

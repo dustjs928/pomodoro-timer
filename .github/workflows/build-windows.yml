@@ -17,11 +17,12 @@ jobs:
           $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
           if (!(Test-Path $compiler)) { throw "C# compiler not found: $compiler" }
           New-Item -ItemType Directory -Force -Path build | Out-Null
-          & $compiler /nologo /target:winexe /optimize+ /out:build/PomodoroTimer.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll Pomodoro.cs
+          & $compiler /nologo /target:winexe /optimize+ /out:build/PomodoroTimer-Blue.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll Pomodoro.cs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
           name: PomodoroTimer-Windows
-          path: build/PomodoroTimer.exe
+          path: build/PomodoroTimer-Blue.exe
           retention-days: 30
+
