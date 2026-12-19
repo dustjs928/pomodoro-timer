@@ -102,9 +102,9 @@ class TimerWindow : Form {
 }
 
 class TimerRing : Panel {
-    public Color Accent { get; set; } = Color.FromArgb(57, 112, 242);
-    public float Percent { get; set; } = 1f;
-    public TimerRing() { DoubleBuffered = true; BackColor = Color.FromArgb(244, 248, 255); }
+    public Color Accent { get; set; }
+    public float Percent { get; set; }
+    public TimerRing() { DoubleBuffered = true; BackColor = Color.FromArgb(244, 248, 255); Accent = Color.FromArgb(57, 112, 242); Percent = 1f; }
     protected override void OnPaint(PaintEventArgs e) {
         base.OnPaint(e);
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
@@ -113,3 +113,4 @@ class TimerRing : Panel {
         using (Pen progress = new Pen(Accent, 12) { StartCap = LineCap.Round, EndCap = LineCap.Round }) e.Graphics.DrawArc(progress, bounds, -90, -360 * Percent);
     }
 }
+
