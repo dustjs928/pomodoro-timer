@@ -6,6 +6,6 @@
 
 ## macOS
 
-`index.html`을 다운로드한 뒤 Safari 또는 Chrome에서 여세요. 설치 없이 브라우저에서 실행됩니다.
+GitHub 저장소의 **Actions → Build macOS app → 최신 성공 실행 → Artifacts → PomodoroTimer-macOS**에서 `.dmg` 또는 `.zip`을 내려받으세요. DMG를 열고 앱을 Applications 폴더로 옮기면 됩니다. 앱은 Apple Silicon과 Intel Mac을 지원합니다.
 
-기본 시간은 집중 25분, 휴식 5분이며 화면에서 조절할 수 있습니다.
+앱은 서명되지 않은 상태로 빌드됩니다. macOS에서 차단 안내가 나오면 Finder에서 앱을 Control-클릭하고 **열기**를 선택하세요.

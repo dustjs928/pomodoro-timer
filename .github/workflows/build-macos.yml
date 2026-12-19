@@ -1,0 +1,56 @@
+name: Build macOS app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'macos/**'
+      - '.github/workflows/build-macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build universal app bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP='build/PomodoroTimer.app'
+          mkdir -p "$APP/Contents/MacOS"
+          swiftc -O -target arm64-apple-macos12.0 -framework SwiftUI -framework AppKit macos/PomodoroMac.swift -o build/PomodoroTimer-arm64
+          swiftc -O -target x86_64-apple-macos12.0 -framework SwiftUI -framework AppKit macos/PomodoroMac.swift -o build/PomodoroTimer-x86_64
+          lipo -create build/PomodoroTimer-arm64 build/PomodoroTimer-x86_64 -output "$APP/Contents/MacOS/PomodoroTimer"
+          cat > "$APP/Contents/Info.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleExecutable</key><string>PomodoroTimer</string>
+            <key>CFBundleIdentifier</key><string>com.dustjs928.pomodorotimer</string>
+            <key>CFBundleName</key><string>Pomodoro Timer</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>1.0.0</string>
+            <key>CFBundleVersion</key><string>1</string>
+            <key>LSMinimumSystemVersion</key><string>12.0</string>
+            <key>NSPrincipalClass</key><string>NSApplication</string>
+          </dict>
+          </plist>
+          PLIST
+          ditto -c -k --sequesterRsrc --keepParent "$APP" PomodoroTimer-macOS.zip
+          hdiutil create -volname 'Pomodoro Timer' -srcfolder "$APP" -ov -format UDZO PomodoroTimer-macOS.dmg
+
+      - name: Upload Mac app packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: PomodoroTimer-macOS
+          path: |
+            PomodoroTimer-macOS.dmg
+            PomodoroTimer-macOS.zip
+          retention-days: 30
