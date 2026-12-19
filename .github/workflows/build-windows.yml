@@ -1,0 +1,27 @@
+name: Build Windows app
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build Windows executable
+        shell: pwsh
+        run: |
+          $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (!(Test-Path $compiler)) { throw "C# compiler not found: $compiler" }
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          & $compiler /nologo /target:winexe /optimize+ /out:build/PomodoroTimer.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll Pomodoro.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: PomodoroTimer-Windows
+          path: build/PomodoroTimer.exe
+          retention-days: 30
