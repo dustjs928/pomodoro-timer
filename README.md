@@ -2,10 +2,6 @@
 
 ## Windows
 
-`뽀모도로 타이머.exe`를 실행하세요.
+최신 디자인 실행 파일은 `PomodoroTimer-Blue.exe`입니다. 저장소 파일 페이지에서 내려받거나, GitHub의 **Actions → Build Windows app → 최신 성공 실행 → Artifacts → PomodoroTimer-Windows**에서 ZIP을 받아 실행 파일을 꺼내세요.
 
-## macOS
-
-GitHub 저장소의 **Actions → Build macOS app → 최신 성공 실행 → Artifacts → PomodoroTimer-macOS**에서 `.dmg` 또는 `.zip`을 내려받으세요. DMG를 열고 앱을 Applications 폴더로 옮기면 됩니다. 앱은 Apple Silicon과 Intel Mac을 지원합니다.
-
-앱은 서명되지 않은 상태로 빌드됩니다. macOS에서 차단 안내가 나오면 Finder에서 앱을 Control-클릭하고 **열기**를 선택하세요.
+집중 모드는 파란색, 휴식 모드는 청록색으로 표시되며 타이머 링이 남은 시간을 보여줍니다.
