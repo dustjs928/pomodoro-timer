@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -24,8 +24,8 @@ jobs:
           set -euo pipefail
           APP='build/PomodoroTimer.app'
           mkdir -p "$APP/Contents/MacOS"
-          swiftc -O -target arm64-apple-macos12.0 -framework SwiftUI -framework AppKit macos/PomodoroMac.swift -o build/PomodoroTimer-arm64
-          swiftc -O -target x86_64-apple-macos12.0 -framework SwiftUI -framework AppKit macos/PomodoroMac.swift -o build/PomodoroTimer-x86_64
+          swiftc -parse-as-library -O -target arm64-apple-macos12.0 -framework SwiftUI -framework AppKit macos/PomodoroMac.swift -o build/PomodoroTimer-arm64
+          swiftc -parse-as-library -O -target x86_64-apple-macos12.0 -framework SwiftUI -framework AppKit macos/PomodoroMac.swift -o build/PomodoroTimer-x86_64
           lipo -create build/PomodoroTimer-arm64 build/PomodoroTimer-x86_64 -output "$APP/Contents/MacOS/PomodoroTimer"
           cat > "$APP/Contents/Info.plist" <<'PLIST'
           <?xml version="1.0" encoding="UTF-8"?>
@@ -54,3 +54,4 @@ jobs:
             PomodoroTimer-macOS.dmg
             PomodoroTimer-macOS.zip
           retention-days: 30
+

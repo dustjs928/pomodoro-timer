@@ -9,7 +9,6 @@ struct PomodoroMacApp: App {
             TimerView()
                 .frame(minWidth: 440, minHeight: 520)
         }
-        .windowResizability(.contentSize)
     }
 }
 
@@ -128,3 +127,4 @@ struct TimerView: View {
         }
     }
 }
+
